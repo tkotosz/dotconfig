@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 #
 # Opens Gmail as a standalone app window (Chrome's app mode: no tabs or address bar).
+# If the window is already open, brings it to the front instead of opening a second one.
 # Uses the normal Chrome profile, so you stay logged in. The desktop entry
 # ~/.local/share/applications/chrome-mail.google.com__-Default.desktop gives the
 # window its icon in Alt+Tab.
 
-exec google-chrome-stable --app=https://mail.google.com/
+exec "$HOME/.bin/focus-or-run" chrome-mail.google.com__-Default google-chrome-stable --app=https://mail.google.com/

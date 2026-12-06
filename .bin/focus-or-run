@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+#
+# Single-instance launcher: if a window with the given window class is already open,
+# brings it to the front (restoring it if minimized); otherwise runs the command.
+#
+#   focus-or-run <window-class> <command> [args...]
+#   focus-or-run chrome-www.messenger.com__-Default google-chrome-stable --app=https://www.messenger.com/
+#
+# The window class is what KWin calls resourceClass (on Wayland: the app_id).
+# Window handling is done by a small KWin script, generated for each call because KWin
+# scripts take no arguments. It prints its result to the journal, where this script reads it.
+
+set -euo pipefail
+
+window_class=${1:?usage: focus-or-run <window-class> <command> [args...]}
+shift
+(($# > 0)) || { echo "usage: focus-or-run <window-class> <command> [args...]" >&2; exit 2; }
+
+# The class is pasted into JavaScript, so allow only the characters window classes use.
+[[ "$window_class" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "focus-or-run: unexpected window class: $window_class" >&2; exit 2; }
+
+script_name="focus-or-run-$window_class"
+script_file="${XDG_RUNTIME_DIR:-/tmp}/$script_name.js"
+marker="FOCUS_OR_RUN $window_class"
+
+cat > "$script_file" <<JS
+var matches = workspace.stackingOrder.filter(function (w) {
+    return w.resourceClass === "$window_class" && w.normalWindow;
+});
+if (matches.length > 0) {
+    var window = matches[matches.length - 1]; // top of the stack
+    window.minimized = false;
+    workspace.activeWindow = window;
+    print("$marker found");
+} else {
+    print("$marker missing");
+}
+JS
+
+cursor=$(journalctl --user --show-cursor -n 0 -q | sed -n 's/^-- cursor: //p')
+
+# Run the KWin script once: load, run, unload.
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null 2>&1 || true
+script_id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$script_file" "$script_name")
+qdbus6 org.kde.KWin "/Scripting/Script$script_id" org.kde.kwin.Script.run > /dev/null
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null
+rm -f "$script_file"
+
+# The result usually reaches the journal within ~50 ms; wait up to 1 second for it.
+result=""
+for _ in {1..20}; do
+    result=$(journalctl --user --after-cursor="$cursor" -o cat --no-pager \
+        | grep -m1 -o "$marker [a-z]*" | awk '{print $3}' || true)
+    [[ -n "$result" ]] && break
+    sleep 0.05
+done
+
+# Unknown result (KWin script failed): start the app, as a plain launcher would.
+[[ "$result" == "found" ]] || exec "$@"
