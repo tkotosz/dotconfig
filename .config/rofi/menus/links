@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Submenu for the launcher: shows one project's links from ~/.config/rofi/links.conf
-# and opens the picked one in the default browser.
+# and opens the picked one in Chrome (via ~/.bin/open-url, which also brings Chrome to the front).
 #
 #   links <project>     e.g. links wornways
 
@@ -37,4 +37,4 @@ index=$(
 ) || exit 0 # Esc or no match
 [[ -n "$index" ]] || exit 0
 
-xdg-open "${urls[$index]}"
+"$HOME/.bin/open-url" "${urls[$index]}"

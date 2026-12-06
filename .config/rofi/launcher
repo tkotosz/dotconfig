@@ -70,8 +70,8 @@ case "$type" in
         ;;
 
     url)
-        # The "command" is a web address; open it in the default browser (Chrome).
-        setsid -f xdg-open "$command" < /dev/null > /dev/null 2>&1
+        # The "command" is a web address: open it in Chrome and bring Chrome to the front.
+        setsid -f "$HOME/.bin/open-url" "$command" < /dev/null > /dev/null 2>&1
         ;;
 
     run)

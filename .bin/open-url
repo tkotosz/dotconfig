@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# Opens a web address in Chrome (the default browser) and brings Chrome to the front.
+# Plain xdg-open adds the tab in the background when called from a script, because KWin's
+# focus-stealing protection stops Chrome from raising itself.
+#
+#   open-url https://example.com
+
+set -euo pipefail
+
+url=${1:?usage: open-url <url>}
+raise_script="$HOME/.config/rofi/kwin/raise-chrome.js"
+script_name="open-url-raise-chrome"
+
+xdg-open "$url"
+sleep 0.5 # give Chrome a moment to open the tab
+
+# Run the KWin script once: load, run, unload.
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null 2>&1 || true
+script_id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$raise_script" "$script_name")
+qdbus6 org.kde.KWin "/Scripting/Script$script_id" org.kde.kwin.Script.run > /dev/null
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null
