@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard history
+Comment=rofi clipboard history menu (~/.config/rofi/menus/clipboard-history), bound to Meta+V
+Exec=/home/tkotosz/.config/rofi/menus/clipboard-history
+Icon=klipper
+NoDisplay=true
+StartupNotify=false
+X-KDE-GlobalAccel-CommandShortcut=true

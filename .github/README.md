@@ -36,7 +36,7 @@ which was extracted from Ackama's article
 | `.local/share/color-schemes/ZedOneDark.colors` | KDE color scheme made from Zed's "One Dark" theme |
 | `.local/share/konsole/ZedOneDark.colorscheme` | Matching Konsole terminal colors |
 | `.local/share/dbus-1/services/org.freedesktop.Notifications.service` | Makes D-Bus start dunst (not Plasma) for notifications |
-| `.local/share/applications/` | `launcher.desktop` (the launcher's shortcut entry) and the Messenger app window's entry |
+| `.local/share/applications/` | `launcher.desktop` and `clipboard-history.desktop` (shortcut entries), and the Messenger and Gmail app windows' entries |
 | `.local/share/icons/` | Messenger icon |
 
 ## Setting up a machine
@@ -44,18 +44,19 @@ which was extracted from Ackama's article
 Check out the files into the home folder (above), then:
 
 1. Packages: `rofi` (2.1 or newer, for closing on a click outside), `dunst`, `cliphist`,
-   `wl-clipboard`, `ttf-ibm-plex`.
+   `wl-clipboard`, `ydotool` (pastes the picked clipboard item), `ttf-ibm-plex`.
 2. Background services:
    ```
    systemctl --user enable --now cliphist.service
+   systemctl --user enable --now ydotool.service
    systemctl --user add-wants graphical-session.target dunst.service
    systemctl --user start dunst.service
    ```
 3. Shortcuts, in System Settings > Keyboard > Shortcuts:
-   - "Launcher" (`launcher.desktop`): Meta and Ctrl+Shift+Space. Take Meta away from
-     "Activate Application Launcher" first.
+   - "Launcher" (`launcher.desktop`): Meta+Enter and Ctrl+Shift+Space.
    - Konsole: Meta+T (and Ctrl+Alt+T). Meta+T is KWin's "Toggle Tiles Editor" by default; clear it.
    - Google Chrome: Meta+C.
+   - "Clipboard history" (`clipboard-history.desktop`): Meta+V.
 4. Look:
    ```
    plasma-apply-colorscheme ZedOneDark

@@ -1,11 +1,38 @@
 #!/usr/bin/env bash
 #
-# Submenu for the launcher: shows the clipboard history recorded by cliphist (newest
-# first) and puts the picked item back on the clipboard, ready to paste.
+# Clipboard history (Meta+V, and the launcher's "Clipboard history" entry): shows the
+# history recorded by cliphist (newest first), puts the picked item back on the clipboard
+# and pastes it into the window you were in, like Win+V on Windows.
+#
 # Recording runs in the background: systemctl --user status cliphist
+# Pasting presses Ctrl+V (Ctrl+Shift+V in terminals) through ydotool's virtual keyboard:
+# systemctl --user status ydotool. If ydotool isn't running, the item is still on the
+# clipboard and Ctrl+V pastes it by hand.
 # Images appear as "[[ binary data … ]]" lines and are restored as images.
 
 set -uo pipefail
+
+# Window classes that paste with Ctrl+Shift+V instead of Ctrl+V.
+terminal_classes='^(org\.kde\.konsole|konsole|org\.kde\.yakuake|yakuake|kitty|Alacritty|foot|org\.wezfurlong\.wezterm)$'
+
+# Linux key codes for ydotool (see /usr/include/linux/input-event-codes.h).
+key_left_ctrl=29 key_left_shift=42 key_v=47
+
+# Prints the class of the active window (the one to paste into), using a small KWin script
+# that writes it to the journal.
+active_window_class() {
+    local script="$HOME/.config/rofi/kwin/print-active-window-class.js"
+    local name="clipboard-history-active-window" cursor id
+    cursor=$(journalctl --user --show-cursor -n 0 -q | sed -n 's/^-- cursor: //p')
+    qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" > /dev/null 2>&1
+    id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$script" "$name") || return
+    qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run > /dev/null
+    qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$name" > /dev/null
+    journalctl --user --after-cursor="$cursor" -o cat --no-pager \
+        | grep -m1 -o 'ACTIVE_WINDOW_CLASS .*' | cut -d' ' -f2
+}
+
+target_class=$(active_window_class)
 
 # cliphist list prints "<id>\t<preview>"; show only the preview column, but return the
 # whole line so cliphist decode can find the item by its id.
@@ -17,3 +44,11 @@ picked=$(
 [[ -n "$picked" ]] || exit 0
 
 printf '%s' "$picked" | cliphist decode | wl-copy
+
+sleep 0.25 # let rofi close and the focus return to the target window
+
+if [[ "$target_class" =~ $terminal_classes ]]; then
+    ydotool key "$key_left_ctrl:1" "$key_left_shift:1" "$key_v:1" "$key_v:0" "$key_left_shift:0" "$key_left_ctrl:0"
+else
+    ydotool key "$key_left_ctrl:1" "$key_v:1" "$key_v:0" "$key_left_ctrl:0"
+fi
