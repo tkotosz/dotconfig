@@ -34,7 +34,7 @@ which was extracted from Ackama's article
 | `.config/dunst/dunstrc` | Notifications (dunst), styled like the launcher |
 | `.config/zed/settings.json`, `.config/zed/keymap.json` | Zed editor settings and custom shortcuts (Zed also edits `settings.json` itself when settings change in its UI) |
 | `.local/share/color-schemes/ZedOneDark.colors` | KDE color scheme made from Zed's "One Dark" theme |
-| `.local/share/konsole/ZedOneDark.colorscheme` | Matching Konsole terminal colors |
+| `.local/share/konsole/` | Konsole profile (`The ultimate profile.profile`: Zed colors, copy on select, trimmed trailing spaces) and the matching `ZedOneDark.colorscheme` |
 | `.local/share/dbus-1/services/org.freedesktop.Notifications.service` | Makes D-Bus start dunst (not Plasma) for notifications |
 | `.local/share/applications/` | `launcher.desktop` and `clipboard-history.desktop` (shortcut entries), and the Messenger and Gmail app windows' entries |
 | `.local/share/icons/` | Messenger icon |
@@ -69,7 +69,9 @@ Check out the files into the home folder (above), then:
    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure
    ```
    The last three lines make Alt+Tab a grid of live window previews that leaves the other
-   windows in place. In Konsole, set the profile's color scheme to "Zed One Dark".
+   windows in place.
+   Konsole: make the included profile the default:
+   `kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile 'The ultimate profile.profile'`
 5. Panel: `toggle-panel hide` removes the bottom panel; `toggle-panel show` brings it back.
 
 ## Notes
