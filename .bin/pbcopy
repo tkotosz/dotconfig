@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# macOS-style name for wl-copy: puts stdin (or the arguments) on the clipboard.
+#   echo hello | pbcopy
+
+exec wl-copy "$@"

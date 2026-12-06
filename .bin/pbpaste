@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#
+# macOS-style name for wl-paste: prints the clipboard, without adding a trailing newline
+# (like macOS's pbpaste).
+#   pbpaste > out.txt
+
+exec wl-paste --no-newline "$@"
