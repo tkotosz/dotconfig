@@ -34,7 +34,7 @@ which was extracted from Ackama's article
 | `.config/dunst/dunstrc` | Notifications (dunst), styled like the launcher |
 | `.config/zed/settings.json`, `.config/zed/keymap.json` | Zed editor settings and custom shortcuts (Zed also edits `settings.json` itself when settings change in its UI) |
 | `.local/share/color-schemes/ZedOneDark.colors` | KDE color scheme made from Zed's "One Dark" theme |
-| `.local/share/konsole/` | Konsole profile (`The ultimate profile.profile`: Zed colors, copy on select, trimmed trailing spaces) and the matching `ZedOneDark.colorscheme` |
+| `.config/ghostty/config` | Ghostty terminal: Windows-style copy and paste (copy on select, Ctrl+C copies a selection or interrupts, Ctrl+V pastes) and Zed One Dark colors |
 | `.local/share/dbus-1/services/org.freedesktop.Notifications.service` | Makes D-Bus start dunst (not Plasma) for notifications |
 | `.local/share/applications/` | `launcher.desktop` and `clipboard-history.desktop` (shortcut entries), and the Messenger and Gmail app windows' entries |
 | `.local/share/icons/` | Messenger icon |
@@ -44,7 +44,7 @@ which was extracted from Ackama's article
 Check out the files into the home folder (above), then:
 
 1. Packages: `rofi` (2.1 or newer, for closing on a click outside), `dunst`, `cliphist`,
-   `wl-clipboard`, `ydotool` (pastes the picked clipboard item), `ttf-ibm-plex`.
+   `wl-clipboard`, `ydotool` (pastes the picked clipboard item), `ghostty`, `ttf-ibm-plex`.
 2. Background services:
    ```
    systemctl --user enable --now cliphist.service
@@ -54,7 +54,7 @@ Check out the files into the home folder (above), then:
    ```
 3. Shortcuts, in System Settings > Keyboard > Shortcuts:
    - "Launcher" (`launcher.desktop`): Meta+Enter and Ctrl+Shift+Space.
-   - Konsole: Meta+T (and Ctrl+Alt+T). Meta+T is KWin's "Toggle Tiles Editor" by default; clear it.
+   - Ghostty: Meta+T (and Ctrl+Alt+T). Meta+T is KWin's "Toggle Tiles Editor" by default; clear it.
    - Google Chrome: Meta+C.
    - "Clipboard history" (`clipboard-history.desktop`): Meta+V.
 4. Look:
@@ -70,8 +70,9 @@ Check out the files into the home folder (above), then:
    ```
    The last three lines make Alt+Tab a grid of live window previews that leaves the other
    windows in place.
-   Konsole: make the included profile the default:
-   `kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile 'The ultimate profile.profile'`
+   Default terminal (Dolphin's "Open Terminal Here" and others):
+   `kwriteconfig6 --file kdeglobals --group General --key TerminalApplication ghostty`
+   `kwriteconfig6 --file kdeglobals --group General --key TerminalService com.mitchellh.ghostty.desktop`
 5. Panel: `toggle-panel hide` removes the bottom panel; `toggle-panel show` brings it back.
 
 ## Notes

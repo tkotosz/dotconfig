@@ -7,7 +7,7 @@
 set -uo pipefail
 
 config_file="$HOME/.config/rofi/launcher.conf"
-terminal=(konsole -e)
+terminal=(ghostty -e)
 
 notify() { # notify <urgency> <icon> <title> <body>
     notify-send --app-name=Launcher --urgency="$1" --icon="$2" "$3" "$4"

@@ -13,7 +13,7 @@
 set -uo pipefail
 
 # Window classes that paste with Ctrl+Shift+V instead of Ctrl+V.
-terminal_classes='^(org\.kde\.konsole|konsole|org\.kde\.yakuake|yakuake|kitty|Alacritty|foot|org\.wezfurlong\.wezterm)$'
+terminal_classes='^(com\.mitchellh\.ghostty|org\.kde\.konsole|konsole|org\.kde\.yakuake|yakuake|kitty|Alacritty|foot|org\.wezfurlong\.wezterm)$'
 
 # Linux key codes for ydotool (see /usr/include/linux/input-event-codes.h).
 key_left_ctrl=29 key_left_shift=42 key_v=47

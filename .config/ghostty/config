@@ -1,0 +1,53 @@
+# Ghostty terminal: Windows-style copy and paste, Zed One Dark colors.
+# Reference: ghostty +show-config --default --docs. Reload: Ctrl+Shift+, (or restart).
+
+# --- Copy and paste ---
+# Selecting text copies it to the clipboard (and the middle-click selection).
+copy-on-select = both
+# Ctrl+C copies when text is selected and clears the selection; with nothing selected
+# it passes through as ^C (interrupt), like Windows Terminal.
+keybind = performable:ctrl+c=copy_to_clipboard
+selection-clear-on-copy = true
+keybind = ctrl+v=paste_from_clipboard
+# No popup on every copy.
+app-notifications = no-clipboard-copy
+
+# --- Look: Zed One Dark (terminal colors from Zed's theme, as in Konsole) ---
+background = #282c34
+foreground = #abb2bf
+selection-background = #47679e
+selection-foreground = #dce0e5
+cursor-color = #74ade8
+palette = 0=#282c34
+palette = 1=#e06c75
+palette = 2=#98c379
+palette = 3=#e5c07b
+palette = 4=#61afef
+palette = 5=#c678dd
+palette = 6=#56b6c2
+palette = 7=#abb2bf
+palette = 8=#636d83
+palette = 9=#ea858b
+palette = 10=#aad581
+palette = 11=#ffd885
+palette = 12=#85c1ff
+palette = 13=#d398eb
+palette = 14=#6ed5de
+palette = 15=#fafafa
+
+font-size = 11
+window-padding-x = 8
+window-padding-y = 6
+# KDE draws the title bar, like every other window (Zed One Dark colors).
+window-decoration = server
+gtk-titlebar = false
+
+# --- Carried over from the old Konsole profile ---
+# 2px extra space between lines.
+adjust-cell-height = 2
+# Steady (non-blinking) block cursor.
+cursor-style = block
+cursor-style-blink = false
+# Ctrl+Shift+W does nothing (Konsole had its "close tab" shortcut removed); close tabs
+# with the mouse or by exiting the shell.
+keybind = ctrl+shift+w=unbind

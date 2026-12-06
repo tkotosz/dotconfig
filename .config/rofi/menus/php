@@ -63,4 +63,4 @@ version=$(cut -d' ' -f2 <<< "$picked") # "PHP 8.4  (downloaded)" -> "8.4"
 # Like the launcher's term entries: the window closes when the shell ends (Ctrl+D or
 # exit), but stays open with the exit code if it fails, e.g. a download or Docker error.
 hold_on_failure='status=$?; if [ $status -ne 0 ]; then echo; read -r -p "Exited with code $status. Press Enter to close."; fi'
-konsole -e bash -ic "dphp $version"$'\n'"$hold_on_failure"
+ghostty -e bash -ic "dphp $version"$'\n'"$hold_on_failure"
