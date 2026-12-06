@@ -32,6 +32,7 @@ which was extracted from Ackama's article
 | `.bin/` | Small commands: `dphp` (any PHP version in Docker), `toggle-panel` (remove/restore the Plasma panel), `messenger` (messenger.com as an app window), and `wifi`, `volume`, `brightness`, `bluetooth-devices`, `phone`, `updates` (open KDE's tray widgets or Pamac as windows) |
 | `.config/rofi/` | The app launcher: `launcher` (script), `launcher.conf` (the list of entries), `menus/` (submenus), `icons/`, `config.rasi` (settings and keys), `zed-one-dark.rasi` (theme) |
 | `.config/dunst/dunstrc` | Notifications (dunst), styled like the launcher |
+| `.config/waybar/` | A clock in the middle of the top edge (Waybar reduced to one clock; hover for a month calendar, click for Google Calendar) |
 | `.config/zed/settings.json`, `.config/zed/keymap.json` | Zed editor settings and custom shortcuts (Zed also edits `settings.json` itself when settings change in its UI) |
 | `.local/share/color-schemes/ZedOneDark.colors` | KDE color scheme made from Zed's "One Dark" theme |
 | `.config/ghostty/config` | Ghostty terminal: Windows-style copy and paste (copy on select, Ctrl+C copies a selection or interrupts, Ctrl+V pastes) and Zed One Dark colors |
@@ -44,11 +45,12 @@ which was extracted from Ackama's article
 Check out the files into the home folder (above), then:
 
 1. Packages: `rofi` (2.1 or newer, for closing on a click outside), `dunst`, `cliphist`,
-   `wl-clipboard`, `ydotool` (pastes the picked clipboard item), `ghostty`, `ttf-ibm-plex`.
+   `wl-clipboard`, `ydotool` (pastes the picked clipboard item), `ghostty`, `waybar`, `ttf-ibm-plex`.
 2. Background services:
    ```
    systemctl --user enable --now cliphist.service
    systemctl --user enable --now ydotool.service
+   systemctl --user enable --now waybar.service
    systemctl --user add-wants graphical-session.target dunst.service
    systemctl --user start dunst.service
    ```

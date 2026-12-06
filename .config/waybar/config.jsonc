@@ -1,0 +1,26 @@
+// Waybar, reduced to a clock: floats in the middle of the top edge, where Zed's title bar is
+// empty, so over a maximized Zed it reads as part of Zed. Transparent, reserves no space.
+// Docs: man 5 waybar, man 5 waybar-clock
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,          // Zed's title bar height
+    "width": 160,
+    "exclusive": false,    // windows keep the full screen; the clock floats above them
+    "modules-center": ["clock"],
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "today": "<span color='#74ade8'><b>{}</b></span>",
+                "weeks": "<span color='#878a98'>{}</span>"
+            }
+        },
+        // Click opens Google Calendar (in Chrome, brought to the front).
+        "on-click": "~/.bin/open-url https://calendar.google.com/"
+    }
+}
