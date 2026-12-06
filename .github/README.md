@@ -63,8 +63,12 @@ Check out the files into the home folder (above), then:
    kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.color
    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.color --group General --key Color '40,44,51'
    kwriteconfig6 --file kscreenlockerrc --group Greeter --group LnF --group General --key showMediaControls false
+   kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows false
+   kwriteconfig6 --file kwinrc --group TabBox --key LayoutName thumbnail_grid
+   qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure
    ```
-   In Konsole, set the profile's color scheme to "Zed One Dark".
+   The last three lines make Alt+Tab a grid of live window previews that leaves the other
+   windows in place. In Konsole, set the profile's color scheme to "Zed One Dark".
 5. Panel: `toggle-panel hide` removes the bottom panel; `toggle-panel show` brings it back.
 
 ## Notes
