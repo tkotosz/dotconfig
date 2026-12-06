@@ -35,8 +35,8 @@ while IFS='|' read -r type icon name command; do
     name=$(trim "$name")
     command=$(trim "$command")
 
-    if [[ ! "$type" =~ ^(app|term|run)$ || -z "$name" || -z "$command" ]]; then
-        notify critical dialog-error "Launcher" "Skipped launcher.conf line $line_number: expected \"app|term|run | icon | name | command\"."
+    if [[ ! "$type" =~ ^(app|term|run|url)$ || -z "$name" || -z "$command" ]]; then
+        notify critical dialog-error "Launcher" "Skipped launcher.conf line $line_number: expected \"app|term|run|url | icon | name | command\"."
         continue
     fi
 
@@ -67,6 +67,11 @@ case "$type" in
         # Keep the window open if the command fails, so the error can be read.
         hold_on_failure='status=$?; if [ $status -ne 0 ]; then echo; read -r -p "Exited with code $status. Press Enter to close."; fi'
         setsid -f "${terminal[@]}" bash -ic "$command"$'\n'"$hold_on_failure" < /dev/null > /dev/null 2>&1
+        ;;
+
+    url)
+        # The "command" is a web address; open it in the default browser (Chrome).
+        setsid -f xdg-open "$command" < /dev/null > /dev/null 2>&1
         ;;
 
     run)

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: shows one project's links from ~/.config/rofi/links.conf
+# and opens the picked one in the default browser.
+#
+#   links <project>     e.g. links wornways
+
+set -uo pipefail
+
+project=${1:?usage: links <project>}
+links_file="$HOME/.config/rofi/links.conf"
+
+trim() {
+    local value
+    read -r value <<< "$1" # read drops leading and trailing whitespace
+    printf '%s' "$value"
+}
+
+icons=() labels=() urls=()
+while IFS='|' read -r line_project icon label url; do
+    [[ $(trim "$line_project") == "$project" ]] || continue # also skips comments and empty lines
+    icon=$(trim "$icon")
+    icons+=("${icon/#\~/$HOME}") labels+=("$(trim "$label")") urls+=("$(trim "$url")")
+done < "$links_file"
+
+if [[ ${#labels[@]} -eq 0 ]]; then
+    notify-send --app-name=Launcher --urgency=critical --icon=dialog-error "Launcher" "No links for \"$project\" in links.conf."
+    exit 1
+fi
+
+# -format i makes rofi print the index of the picked row.
+index=$(
+    for i in "${!labels[@]}"; do
+        printf '%s\0icon\x1f%s\n' "${labels[$i]}" "${icons[$i]}"
+    done | rofi -dmenu -i -no-custom -format i -p "" -show-icons \
+        -theme-str "entry { placeholder: \"$project\"; }"
+) || exit 0 # Esc or no match
+[[ -n "$index" ]] || exit 0
+
+xdg-open "${urls[$index]}"

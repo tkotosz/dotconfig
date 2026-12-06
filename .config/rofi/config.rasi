@@ -6,6 +6,8 @@ configuration {
     matching:       "fuzzy";
     sort:           true;
     sorting-method: "fzf";
+    // Ignore accents when matching: typing talva finds Tálválogató.
+    normalize-match: true;
 
     // Search field keys, like a normal text field. rofi has no text selection, so
     // Ctrl+A ("select all", usually to replace the text) clears the field instead.
