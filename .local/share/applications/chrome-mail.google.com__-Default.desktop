@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Gmail
+Comment=Gmail as a standalone Chrome app window (~/.bin/gmail)
+Exec=/home/tkotosz/.bin/gmail
+Icon=gmail
+Categories=Network;Email;
+# Chrome names app-mode windows after the site; this file name and StartupWMClass match
+# that name so KDE shows the Gmail icon for the window (Alt+Tab, window list).
+StartupWMClass=chrome-mail.google.com__-Default
