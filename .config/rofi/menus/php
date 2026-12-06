@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: pick a PHP version, and an interactive PHP shell (php -a)
+# for it opens in a terminal, via dphp (~/.bin/dphp, a throwaway Docker container).
+#
+# The versions are the "<major>.<minor>" tags of the official php image on Docker Hub,
+# so new PHP releases show up on their own. Fetching them takes ~2 s, so the list is
+# cached in $cache_file and refreshed in the background once a day. Versions already
+# downloaded are marked; others are downloaded on first use.
+
+set -uo pipefail
+
+cache_file="$HOME/.cache/rofi-php-versions"
+max_cache_age_minutes=$((24 * 60))
+
+# Prints the php image's "<major>.<minor>" tags (e.g. 8.6, 8.5, ... 5.3), newest first.
+fetch_versions_from_docker_hub() {
+    local token
+    token=$(curl -s --max-time 10 \
+        "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/php:pull" \
+        | grep -o '"token":"[^"]*"' | cut -d'"' -f4) || return 1
+    [[ -n "$token" ]] || return 1
+
+    # The tag list is JSON like {"name":"library/php","tags":["5.3","8.4-cli",...]}.
+    curl -s --max-time 10 -H "Authorization: Bearer $token" \
+        "https://registry-1.docker.io/v2/library/php/tags/list?n=100000" \
+        | grep -oE '"[0-9]+\.[0-9]+"' | tr -d '"' | sort -V -r -u
+}
+
+# Writes the fetched list to the cache file (only if the fetch returned something).
+refresh_cache() {
+    local versions
+    versions=$(fetch_versions_from_docker_hub) && [[ -n "$versions" ]] || return 1
+    printf '%s\n' "$versions" > "$cache_file.tmp" && mv "$cache_file.tmp" "$cache_file"
+}
+
+if [[ ! -s "$cache_file" ]]; then
+    refresh_cache # first run: wait for the list once
+elif [[ -n $(find "$cache_file" -mmin +"$max_cache_age_minutes") ]]; then
+    refresh_cache & # older than a day: show the cached list now, refresh for next time
+fi
+
+mapfile -t versions < <(cat "$cache_file" 2> /dev/null)
+mapfile -t downloaded < <(docker image ls php --format '{{.Tag}}' 2> /dev/null)
+
+if [[ ${#versions[@]} -eq 0 ]]; then
+    # No list (offline on first run): offer the versions that are already downloaded.
+    mapfile -t versions < <(printf '%s\n' "${downloaded[@]}" | grep -E '^[0-9]+\.[0-9]+$' | sort -V -r)
+fi
+
+picked=$(
+    for version in "${versions[@]}"; do
+        label="PHP $version"
+        printf '%s\n' "${downloaded[@]}" | grep -qx "$version" && label="$label  (downloaded)"
+        printf '%s\0icon\x1f%s\n' "$label" "$HOME/.config/rofi/icons/php.svg"
+    done | rofi -dmenu -i -no-custom -p "" -show-icons \
+        -theme-str 'entry { placeholder: "PHP version"; }'
+) || exit 0 # Esc or no match
+[[ -n "$picked" ]] || exit 0
+
+version=$(cut -d' ' -f2 <<< "$picked") # "PHP 8.4  (downloaded)" -> "8.4"
+
+# Like the launcher's term entries: the window closes when the shell ends (Ctrl+D or
+# exit), but stays open with the exit code if it fails, e.g. a download or Docker error.
+hold_on_failure='status=$?; if [ $status -ne 0 ]; then echo; read -r -p "Exited with code $status. Press Enter to close."; fi'
+konsole -e bash -ic "dphp $version"$'\n'"$hold_on_failure"

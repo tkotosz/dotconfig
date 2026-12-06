@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+#
+# Removes the KDE Plasma panel(s), or brings them back exactly as they were.
+#
+#   toggle-panel         remove the panels if there are any, otherwise restore them
+#   toggle-panel hide    remove the panels (their configuration is saved first)
+#   toggle-panel show    restore the saved panels
+#
+# Plasma has no "hidden" setting for a panel, so hiding means removing it. Before that,
+# the panel's sections of Plasma's two config files are saved to $backup_dir. Restoring
+# stops Plasma, puts those sections back and starts it again (the desktop reloads, ~2 s).
+#
+# Notifications (dunst) and clipboard history (cliphist) run on their own in both modes,
+# so this script does not touch them. The restored panel's tray shows its notifications
+# widget as unavailable, because dunst already provides the notification service.
+
+set -euo pipefail
+
+applets_config="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+shell_config="$HOME/.config/plasmashellrc"
+backup_dir="$HOME/.local/state/toggle-panel"
+
+plasma_script() {
+    qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$1"
+}
+
+# Waits until Plasma's desktop shell answers on D-Bus again (after a start or restart).
+wait_for_plasma() {
+    for _ in $(seq 1 40); do
+        plasma_script 'print("")' > /dev/null 2>&1 && return
+        sleep 0.25
+    done
+}
+
+# Prints the config sections ([group] headers plus their lines) whose header is
+# <prefix>] or starts with <prefix>][, e.g. prefix "[Containments][1" matches
+# "[Containments][1]" and "[Containments][1][Applets][29]", but not "[Containments][17]".
+sections_with_prefix() { # <file> <prefix>
+    awk -v prefix="$2" '
+        /^\[/ { keep = ($0 == prefix "]" || index($0, prefix "][") == 1) }
+        keep
+    ' "$1"
+}
+
+# Writes the file back without those sections.
+remove_sections_with_prefix() { # <file> <prefix>
+    awk -v prefix="$2" '
+        /^\[/ { drop = ($0 == prefix "]" || index($0, prefix "][") == 1) }
+        !drop
+    ' "$1" > "$1.tmp"
+    mv "$1.tmp" "$1"
+}
+
+hide() {
+    local panel_ids
+    panel_ids=$(plasma_script 'print(panels().map(function (p) { return p.id; }).join(" "))')
+    if [[ -z "$panel_ids" ]]; then
+        echo "No panel to hide."
+        return
+    fi
+
+    mkdir -p "$backup_dir"
+    : > "$backup_dir/appletsrc"
+    : > "$backup_dir/plasmashellrc"
+    for id in $panel_ids; do
+        sections_with_prefix "$applets_config" "[Containments][$id" >> "$backup_dir/appletsrc"
+        sections_with_prefix "$shell_config" "[PlasmaViews][Panel $id" >> "$backup_dir/plasmashellrc"
+    done
+    echo "$panel_ids" > "$backup_dir/panel-ids"
+
+    plasma_script 'panels().forEach(function (p) { p.remove(); })' > /dev/null
+    echo "Panel removed. Run toggle-panel again to bring it back."
+}
+
+show() {
+    if [[ -n $(plasma_script 'print(panels().length > 0 ? "yes" : "")') ]]; then
+        echo "The panel is already there."
+        return
+    fi
+    if [[ ! -s "$backup_dir/appletsrc" ]]; then
+        echo "No saved panel in $backup_dir; add one with right-click on the desktop > Add Panel." >&2
+        exit 1
+    fi
+
+    systemctl --user stop plasma-plasmashell.service
+
+    for id in $(cat "$backup_dir/panel-ids"); do
+        remove_sections_with_prefix "$applets_config" "[Containments][$id"
+        remove_sections_with_prefix "$shell_config" "[PlasmaViews][Panel $id"
+    done
+    { echo; cat "$backup_dir/appletsrc"; } >> "$applets_config"
+    { echo; cat "$backup_dir/plasmashellrc"; } >> "$shell_config"
+
+    systemctl --user start plasma-plasmashell.service
+    wait_for_plasma
+
+    # Make sure the restored panels are plainly visible, not on auto-hide.
+    plasma_script 'panels().forEach(function (p) { p.hiding = "none"; })' > /dev/null
+    echo "Panel restored."
+}
+
+case "${1:-toggle}" in
+    hide) hide ;;
+    show) show ;;
+    toggle)
+        if [[ -n $(plasma_script 'print(panels().length > 0 ? "yes" : "")') ]]; then hide; else show; fi
+        ;;
+    *)
+        echo "Usage: toggle-panel [hide|show]" >&2
+        exit 1
+        ;;
+esac

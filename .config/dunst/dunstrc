@@ -1,0 +1,70 @@
+# dunst: the notification server, used instead of Plasma's tray notifications.
+# Starts with the login session (systemctl --user status dunst). Styled like the rofi
+# launcher, which uses Zed's "One Dark" colors (see ~/.config/rofi/zed-one-dark.rasi).
+# Reference: man 5 dunst. Apply changes with: dunstctl reload
+
+[global]
+    # --- Placement: bottom-right corner of the screen with the mouse ---
+    follow = mouse
+    origin = bottom-right
+    # 44px from the bottom clears the status bar of maximized windows like Zed (~28px).
+    offset = (20, 44)
+    width = (280, 420)
+    height = (0, 240)
+    notification_limit = 5
+    gap_size = 8
+
+    # --- Look ---
+    font = IBM Plex Sans 11
+    frame_width = 1
+    corner_radius = 10
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+    separator_height = 0
+    progress_bar_corner_radius = 4
+
+    # Title in bold, app name small and muted underneath the body.
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    ellipsize = end
+    word_wrap = yes
+    show_age_threshold = 60
+
+    # --- Icons ---
+    enable_recursive_icon_lookup = true
+    icon_theme = breeze-dark
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+
+    # --- Behavior ---
+    sort = yes
+    idle_threshold = 120
+    history_length = 50
+    sticky_history = yes
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = close_all
+    mouse_right_click = close_current
+
+# Colors: background = elevated_surface, frame = border, text = text, from Zed One Dark.
+[urgency_low]
+    background = "#2f343e"
+    foreground = "#a9afbc"
+    frame_color = "#363c46"
+    timeout = 5
+
+[urgency_normal]
+    background = "#2f343e"
+    foreground = "#dce0e5"
+    frame_color = "#464b57"
+    timeout = 8
+
+# Critical notifications (e.g. the launcher's failure messages) stay until dismissed.
+[urgency_critical]
+    background = "#2f343e"
+    foreground = "#dce0e5"
+    frame_color = "#d07277"
+    timeout = 0

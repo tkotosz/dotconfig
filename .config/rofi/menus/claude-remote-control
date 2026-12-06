@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: start, stop or restart the Claude Code Remote Control
+# server (the claude-remote-control systemd user service), then show a notification.
+# Only the actions that make sense right now are listed: Start when it is stopped,
+# Stop and Restart when it is running.
+
+set -uo pipefail
+
+service="claude-remote-control"
+title="Claude Remote Control"
+icon="$HOME/.config/rofi/icons/claude-remote.svg"
+
+notify() { # notify <urgency> <body>
+    notify-send --app-name=Launcher --urgency="$1" --icon="$icon" "$title" "$2"
+}
+
+# --- Current state ----------------------------------------------------------
+
+state=$(systemctl --user is-active "$service")
+
+if [[ "$state" == active || "$state" == activating || "$state" == reloading ]]; then
+    since=$(systemctl --user show "$service" --property=ActiveEnterTimestamp --value)
+    status="Running since $(LC_TIME=C date -d "$since" '+%b %-d, %H:%M')"
+    actions=("Stop" "Restart")
+else
+    status="Stopped"
+    actions=("Start")
+fi
+
+declare -A action_icons=([Start]=media-playback-start [Stop]=media-playback-stop [Restart]=view-refresh)
+
+# --- Let the user pick an action --------------------------------------------
+
+action=$(
+    for action in "${actions[@]}"; do
+        printf '%s\0icon\x1f%s\n' "$action" "${action_icons[$action]}"
+    done | rofi -dmenu -i -no-custom -p "" -show-icons -mesg "$status" \
+        -theme-str "entry { placeholder: \"$title\"; }"
+) || exit 0 # Esc or no match
+[[ -n "$action" ]] || exit 0
+
+# --- Run it -----------------------------------------------------------------
+
+case "$action" in
+    Start)   verb=start   done_message="Started. Start sessions from the Claude app." ;;
+    Stop)    verb=stop    done_message="Stopped." ;;
+    Restart) verb=restart done_message="Restarted. Start sessions from the Claude app." ;;
+esac
+
+if output=$(systemctl --user "$verb" "$service" 2>&1); then
+    notify normal "$done_message"
+else
+    notify critical "$action failed: ${output:-no output}"
+fi

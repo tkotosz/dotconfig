@@ -1,0 +1,20 @@
+// rofi settings for the launcher script in this folder (~/.config/rofi/launcher).
+// Fuzzy matching with fzf-style sorting: typing gc finds Google Chrome, best match first.
+
+configuration {
+    icon-theme:     "breeze-dark";
+    matching:       "fuzzy";
+    sort:           true;
+    sorting-method: "fzf";
+
+    // Search field keys, like a normal text field. rofi has no text selection, so
+    // Ctrl+A ("select all", usually to replace the text) clears the field instead.
+    // Home/End move the cursor in the text; Ctrl+Home/Ctrl+End jump in the list.
+    kb-clear-line:  "Control+w,Control+a";
+    kb-move-front:  "Home,KP_Home";
+    kb-move-end:    "End,KP_End,Control+e";
+    kb-row-first:   "Control+Home,Control+KP_Home";
+    kb-row-last:    "Control+End,Control+KP_End";
+}
+
+@theme "~/.config/rofi/zed-one-dark.rasi"

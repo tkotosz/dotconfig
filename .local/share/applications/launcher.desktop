@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Launcher
+Comment=rofi app launcher, entries in ~/.config/rofi/launcher.conf
+Exec=/home/tkotosz/.config/rofi/launcher
+NoDisplay=true
+StartupNotify=false
+X-KDE-GlobalAccel-CommandShortcut=true

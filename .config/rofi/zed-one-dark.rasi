@@ -1,0 +1,106 @@
+/*
+ * Rofi theme matching Zed's "One Dark" theme (its command palette look).
+ * Colors are taken from Zed's assets/themes/one/one.json; the Zed key is noted on each.
+ */
+
+* {
+    surface:     #2f343e; /* elevated_surface.background */
+    border:      #464b57; /* border */
+    divider:     #363c46; /* border.variant */
+    selected:    #454a56; /* ghost_element.selected */
+    text:        #dce0e5; /* text */
+    placeholder: #878a98; /* text.placeholder */
+    accent:      #74ade8; /* text.accent */
+
+    /* Zed's UI font is IBM Plex Sans; Noto Sans is the fallback when it is not installed. */
+    font: "IBM Plex Sans, Noto Sans 12";
+
+    background-color: transparent;
+    text-color:       @text;
+    margin:  0;
+    padding: 0;
+    spacing: 0;
+}
+
+/* The top edge sits 310px above the screen center (half the full list's height), so the
+   full list is centered and the window only grows or shrinks at the bottom while typing. */
+window {
+    location: north;
+    anchor:   north;
+    y-offset: calc(50% - 310px);
+    width:    720px;
+
+    background-color: @surface;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    12px;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    padding:      16px 20px;
+    spacing:      14px;
+    border:       0 0 1px 0;
+    border-color: @divider;
+    children:     [ icon-search, entry ];
+}
+
+icon-search {
+    expand:   false;
+    filename: "search";
+    size:     26px;
+}
+
+entry {
+    font:              "IBM Plex Sans, Noto Sans 18";
+    placeholder:       "Search apps and commands…";
+    placeholder-color: @placeholder;
+    cursor-color:      @accent;
+    vertical-align:    0.5;
+}
+
+message {
+    padding:      12px 20px;
+    border:       0 0 1px 0;
+    border-color: @divider;
+}
+
+listview {
+    lines:        10;
+    fixed-height: false;
+    scrollbar:    false;
+    padding:      8px;
+    spacing:      2px;
+}
+
+element {
+    padding:       10px 12px;
+    spacing:       14px;
+    border-radius: 8px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+}
+
+element selected.normal {
+    background-color: @selected;
+}
+
+element-icon {
+    size:             32px;
+    vertical-align:   0.5;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align:   0.5;
+    background-color: transparent;
+    text-color:       inherit;
+    font:             "IBM Plex Sans, Noto Sans 14";
+    highlight:        bold #74ade8; /* matched letters, like Zed's palette */
+}

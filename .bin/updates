@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#
+# Opens the Manjaro package manager (Pamac) on its list of available updates.
+
+exec pamac-manager --updates

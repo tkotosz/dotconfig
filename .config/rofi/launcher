@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+#
+# App launcher: shows the entries from launcher.conf in rofi and runs the one you pick.
+# Bound to Ctrl+Shift+Space in KDE (System Settings > Shortcuts > "Launcher").
+# The entry format is documented at the top of launcher.conf.
+
+set -uo pipefail
+
+config_file="$HOME/.config/rofi/launcher.conf"
+terminal=(konsole -e)
+
+notify() { # notify <urgency> <icon> <title> <body>
+    notify-send --app-name=Launcher --urgency="$1" --icon="$2" "$3" "$4"
+}
+
+trim() {
+    local value
+    read -r value <<< "$1" # read drops leading and trailing whitespace
+    printf '%s' "$value"
+}
+
+# --- Load the entries -------------------------------------------------------
+
+types=() icons=() names=() commands=()
+line_number=0
+
+while IFS='|' read -r type icon name command; do
+    line_number=$((line_number + 1))
+    type=$(trim "$type")
+
+    [[ -z "$type" || "$type" == \#* ]] && continue
+
+    icon=$(trim "$icon")
+    icon=${icon/#\~/$HOME} # allow ~/path/to/icon.png
+    name=$(trim "$name")
+    command=$(trim "$command")
+
+    if [[ ! "$type" =~ ^(app|term|run)$ || -z "$name" || -z "$command" ]]; then
+        notify critical dialog-error "Launcher" "Skipped launcher.conf line $line_number: expected \"app|term|run | icon | name | command\"."
+        continue
+    fi
+
+    types+=("$type") icons+=("$icon") names+=("$name") commands+=("$command")
+done < "$config_file"
+
+# --- Let the user pick one --------------------------------------------------
+
+# Each rofi row is "<name>\0icon\x1f<icon>"; -format i makes rofi print the row index.
+index=$(
+    for i in "${!names[@]}"; do
+        printf '%s\0icon\x1f%s\n' "${names[$i]}" "${icons[$i]}"
+    done | rofi -dmenu -i -no-custom -format i -p "" -show-icons
+) || exit 0 # Esc or no match
+[[ -n "$index" ]] || exit 0
+
+type=${types[$index]} icon=${icons[$index]} name=${names[$index]} command=${commands[$index]}
+
+# --- Run it -----------------------------------------------------------------
+
+# Commands run in an interactive bash (-i) so they behave as if typed in a terminal.
+case "$type" in
+    app)
+        setsid -f bash -ic "$command" < /dev/null > /dev/null 2>&1
+        ;;
+
+    term)
+        # Keep the window open if the command fails, so the error can be read.
+        hold_on_failure='status=$?; if [ $status -ne 0 ]; then echo; read -r -p "Exited with code $status. Press Enter to close."; fi'
+        setsid -f "${terminal[@]}" bash -ic "$command"$'\n'"$hold_on_failure" < /dev/null > /dev/null 2>&1
+        ;;
+
+    run)
+        if raw_output=$(bash -ic "$command" < /dev/null 2>&1); then status=0; else status=$?; fi
+
+        # Interactive bash without a terminal adds noise: two job-control warnings, and
+        # an "exit" line when the command calls exit. Drop those lines.
+        output=$(printf '%s\n' "$raw_output" \
+            | grep -v -e '^bash: cannot set terminal process group' -e '^bash: no job control in this shell' -e '^exit$' \
+            | tail -n 10)
+
+        if [[ $status -eq 0 ]]; then
+            notify normal "$icon" "$name" "${output:-Done.}"
+        else
+            notify critical dialog-error "$name failed (exit code $status)" "${output:-No output.}"
+        fi
+        ;;
+esac

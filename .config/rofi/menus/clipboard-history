@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: shows the clipboard history recorded by cliphist (newest
+# first) and puts the picked item back on the clipboard, ready to paste.
+# Recording runs in the background: systemctl --user status cliphist
+# Images appear as "[[ binary data … ]]" lines and are restored as images.
+
+set -uo pipefail
+
+# cliphist list prints "<id>\t<preview>"; show only the preview column, but return the
+# whole line so cliphist decode can find the item by its id.
+picked=$(
+    cliphist list | rofi -dmenu -i -no-custom -p "" \
+        -display-columns 2 -display-column-separator '\t' \
+        -theme-str 'entry { placeholder: "Clipboard history"; }'
+) || exit 0 # Esc or no match
+[[ -n "$picked" ]] || exit 0
+
+printf '%s' "$picked" | cliphist decode | wl-copy

@@ -1,0 +1,7 @@
+# dunst is the notification server (config: ~/.config/dunst/dunstrc).
+# Plasma and dunst both install a system file claiming org.freedesktop.Notifications;
+# D-Bus reads this user folder first, so when no server is running it starts dunst.
+[D-BUS Service]
+Name=org.freedesktop.Notifications
+Exec=/usr/bin/dunst
+SystemdService=dunst.service

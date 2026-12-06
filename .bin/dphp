@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Runs any PHP version in a throwaway Docker container (official php images).
+#
+#   dphp 8.4               interactive PHP shell (php -a) in PHP 8.4
+#   dphp 8.4 script.php    runs script.php from the current folder in PHP 8.4
+#
+# The current folder is mounted at /app, so relative paths and includes work.
+# The launcher's PHP submenu (~/.config/rofi/menus/php) opens the shell in a terminal.
+
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+    echo "Usage: dphp <php version> [script.php]   e.g. dphp 8.4, dphp 8.3 test.php" >&2
+    exit 1
+fi
+
+version=$1
+script=${2:-}
+
+# -t (a terminal) only when run from one, so dphp also works from scripts and pipes.
+docker_flags=(--rm -i)
+[[ -t 0 ]] && docker_flags+=(-t)
+
+if [[ -z "$script" ]]; then
+    docker run "${docker_flags[@]}" "php:$version" php -a
+else
+    docker run "${docker_flags[@]}" -v "$PWD":/app -w /app "php:$version" php "$script"
+fi

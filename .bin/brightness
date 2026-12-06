@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Opens KDE's Brightness & Color popup (screen brightness, Night Light, light/dark theme) as a normal window.
+# It is the same widget the system tray shows.
+
+exec plasmawindowed org.kde.plasma.brightness

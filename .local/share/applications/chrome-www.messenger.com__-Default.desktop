@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Messenger
+Comment=messenger.com as a standalone Chrome app window (~/.bin/messenger)
+Exec=/home/tkotosz/.bin/messenger
+Icon=messenger
+Categories=Network;InstantMessaging;
+# Chrome names app-mode windows after the site; this file name and StartupWMClass match
+# that name so KDE shows the Messenger icon for the window (Alt+Tab, window list).
+StartupWMClass=chrome-www.messenger.com__-Default

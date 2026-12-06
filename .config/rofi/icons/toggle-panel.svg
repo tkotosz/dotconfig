@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- A screen with its bottom panel highlighted, for the "Toggle panel" launcher entry -->
+  <rect x="4" y="8" width="56" height="44" rx="6" fill="#3b414d" stroke="#a9afbc" stroke-width="2.5"/>
+  <path d="M5.25 42 h53.5 v4 a4.75 4.75 0 0 1 -4.75 4.75 h-44 a4.75 4.75 0 0 1 -4.75 -4.75 z" fill="#74ade8"/>
+  <path d="M24 33 l8 -7 l8 7 M24 22 l8 -7 l8 7" fill="none" stroke="#dce0e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <rect x="24" y="54" width="16" height="3" rx="1.5" fill="#a9afbc"/>
+</svg>

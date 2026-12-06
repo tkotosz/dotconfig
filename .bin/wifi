@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Opens KDE's network popup (Wi-Fi list, connect/disconnect, Wi-Fi and airplane mode
+# switches) as a normal window. It is the same widget the system tray shows.
+
+exec plasmawindowed org.kde.plasma.networkmanagement

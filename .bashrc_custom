@@ -1,0 +1,7 @@
+export PATH="$HOME/.bin/":"$PATH"
+
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
+PS1='\[\033[01;32m\]\u \[\e[1;34m\]\w\[\033[01;33m\]$(__git_ps1)\[\033[01;34m\]\n\$\[\033[00m\] '

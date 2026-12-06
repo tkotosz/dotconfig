@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: lists the keyboard layouts set up in KDE (System Settings >
+# Keyboard) and switches to the one you pick. The active layout is marked.
+# Uses KDE's keyboard layouts D-Bus API (org.kde.keyboard /Layouts).
+
+set -uo pipefail
+
+# getLayoutsList returns (short name, variant, display name) per layout, which
+# qdbus6 --literal prints as  [Argument: (sss) "hu", "", "Hungarian"]. Keep the display names.
+mapfile -t names < <(
+    qdbus6 --literal org.kde.keyboard /Layouts org.kde.KeyboardLayouts.getLayoutsList \
+        | grep -o '(sss) "[^"]*", "[^"]*", "[^"]*"' \
+        | sed -E 's/^\(sss\) "[^"]*", "[^"]*", "([^"]*)"$/\1/'
+)
+current=$(qdbus6 org.kde.keyboard /Layouts org.kde.KeyboardLayouts.getLayout)
+
+# -format i makes rofi print the index of the picked row, which is also the layout index.
+index=$(
+    for i in "${!names[@]}"; do
+        label=${names[$i]}
+        [[ "$i" == "$current" ]] && label="$label  (active)"
+        printf '%s\0icon\x1finput-keyboard\n' "$label"
+    done | rofi -dmenu -i -no-custom -format i -p "" -show-icons -selected-row "$current" \
+        -theme-str 'entry { placeholder: "Keyboard layout"; }'
+) || exit 0 # Esc or no match
+[[ -n "$index" ]] || exit 0
+
+qdbus6 org.kde.keyboard /Layouts org.kde.KeyboardLayouts.setLayout "$index" > /dev/null

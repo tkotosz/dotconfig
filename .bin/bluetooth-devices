@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Opens KDE's Bluetooth popup (on/off switch, connect devices) as a normal window.
+# It is the same widget the system tray shows.
+
+exec plasmawindowed org.kde.plasma.bluetooth

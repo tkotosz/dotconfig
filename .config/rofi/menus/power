@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: lock, suspend, log out, restart or shut down.
+# Log out, restart and shut down ask for confirmation first, then go through KDE's
+# session manager (org.kde.Shutdown), which closes apps properly, like the KDE menu does.
+
+set -uo pipefail
+
+# Shows a rofi list of "<label>|<icon>" rows and prints the picked label.
+pick() { # <placeholder> <label|icon>...
+    local placeholder=$1
+    shift
+    local row
+    for row in "$@"; do
+        printf '%s\0icon\x1f%s\n' "${row%%|*}" "${row##*|}"
+    done | rofi -dmenu -i -no-custom -p "" -show-icons \
+        -theme-str "entry { placeholder: \"$placeholder\"; }"
+}
+
+# Asks "Yes, <action>" / "Cancel"; succeeds only for yes.
+confirm() { # <action> <icon>
+    [[ $(pick "$1?" "Yes, $1|$2" "Cancel|dialog-cancel") == "Yes, $1" ]]
+}
+
+action=$(pick "Power" \
+    "Lock|system-lock-screen" \
+    "Suspend|system-suspend" \
+    "Log out|system-log-out" \
+    "Restart|system-reboot" \
+    "Shut down|system-shutdown") || exit 0 # Esc
+
+case "$action" in
+    Lock)      loginctl lock-session ;;
+    Suspend)   systemctl suspend ;;
+    "Log out") confirm "log out" system-log-out && qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout ;;
+    Restart)   confirm "restart" system-reboot && qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndReboot ;;
+    "Shut down") confirm "shut down" system-shutdown && qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndShutdown ;;
+esac

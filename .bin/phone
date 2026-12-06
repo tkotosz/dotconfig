@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Opens KDE's KDE Connect popup (paired phones, pairing) as a normal window.
+# It is the same widget the system tray shows.
+
+exec plasmawindowed org.kde.kdeconnect
