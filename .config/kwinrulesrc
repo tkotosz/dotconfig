@@ -1,0 +1,15 @@
+[$Version]
+update_info=kwinrules.upd:replace-placement-string-to-enum,kwinrules.upd:use-virtual-desktop-ids
+
+[General]
+count=1
+rules=vscode-front-from-link
+
+[vscode-front-from-link]
+Description=VS Code: come to the front when a link opens a file
+fsplevel=0
+fsplevelrule=2
+types=1
+wmclass=com.microsoft.VSCode
+wmclasscomplete=false
+wmclassmatch=1
