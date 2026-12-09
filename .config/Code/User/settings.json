@@ -48,8 +48,9 @@
   "update.mode": "none", // updated by the package manager (visual-studio-code-bin)
   "extensions.ignoreRecommendations": true,
 
-  // Claude: in the side bar on the right, starting in bypass permissions mode
-  "claudeCode.preferredLocation": "sidebar",
+  // Claude: one editor tab per session, in a locked editor group on the right (files open on the
+  // left), starting in bypass permissions mode
+  "claudeCode.preferredLocation": "panel",
   "claudeCode.initialPermissionMode": "bypassPermissions",
   "claudeCode.allowDangerouslySkipPermissions": true,
 
