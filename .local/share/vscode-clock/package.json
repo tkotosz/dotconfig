@@ -1,0 +1,26 @@
+{
+  "name": "clock",
+  "displayName": "Clock",
+  "description": "The time in the status bar, a month calendar on hover, Google Calendar on click",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "SEE LICENSE IN README.md",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "clock.openCalendar",
+        "title": "Clock: Open Google Calendar"
+      }
+    ]
+  }
+}
