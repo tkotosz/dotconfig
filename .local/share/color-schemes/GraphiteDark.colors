@@ -1,10 +1,10 @@
-# KDE color scheme built from Zed's "One Dark" theme (assets/themes/one/one.json),
-# to match Zed, the rofi launcher (~/.config/rofi) and dunst (~/.config/dunst).
-# Apply: plasma-apply-colorscheme ZedOneDark   Back to Manjaro's: plasma-apply-colorscheme BreathDark
+# KDE color scheme: Graphite Dark, matching the rofi launcher (~/.config/rofi), dunst
+# (~/.config/dunst) and the VS Code theme.
+# Apply: plasma-apply-colorscheme GraphiteDark   Back to Manjaro's: plasma-apply-colorscheme BreathDark
 
 [General]
-ColorScheme=ZedOneDark
-Name=Zed One Dark
+ColorScheme=GraphiteDark
+Name=Graphite Dark
 shadeSortColumn=true
 
 [KDE]
@@ -30,7 +30,7 @@ Enable=false
 IntensityAmount=0
 IntensityEffect=0
 
-# Window: app chrome (Zed panel/surface color)
+# Window: app chrome (panel/surface color)
 [Colors:Window]
 BackgroundAlternate=54,60,70
 BackgroundNormal=47,52,62
@@ -45,7 +45,7 @@ ForegroundNormal=220,224,229
 ForegroundPositive=161,193,129
 ForegroundVisited=198,120,221
 
-# View: lists, text fields, file views (Zed editor background)
+# View: lists, text fields, file views (editor background)
 [Colors:View]
 BackgroundAlternate=44,49,57
 BackgroundNormal=40,44,51
@@ -60,7 +60,7 @@ ForegroundNormal=220,224,229
 ForegroundPositive=161,193,129
 ForegroundVisited=198,120,221
 
-# Button (Zed title bar color, so buttons stand out from the window)
+# Button (title bar color, so buttons stand out from the window)
 [Colors:Button]
 BackgroundAlternate=69,74,86
 BackgroundNormal=59,65,77
@@ -75,7 +75,7 @@ ForegroundNormal=220,224,229
 ForegroundPositive=161,193,129
 ForegroundVisited=198,120,221
 
-# Header: toolbars and title areas inside apps (Zed title bar)
+# Header: toolbars and title areas inside apps (title bar)
 [Colors:Header]
 BackgroundAlternate=47,52,62
 BackgroundNormal=59,65,77
@@ -104,7 +104,7 @@ ForegroundNormal=220,224,229
 ForegroundPositive=161,193,129
 ForegroundVisited=198,120,221
 
-# Selection: Zed's focused-border blue with light text
+# Selection: the focused-border blue with light text
 [Colors:Selection]
 BackgroundAlternate=41,59,91
 BackgroundNormal=71,103,158
@@ -134,7 +134,7 @@ ForegroundNormal=220,224,229
 ForegroundPositive=161,193,129
 ForegroundVisited=198,120,221
 
-# Complementary: lock screen, OSDs (Zed editor background)
+# Complementary: lock screen, OSDs (editor background)
 [Colors:Complementary]
 BackgroundAlternate=47,52,62
 BackgroundNormal=40,44,51

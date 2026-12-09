@@ -30,12 +30,12 @@ which was extracted from Ackama's article
 |---|---|
 | `.bashrc_custom`, `.bash_aliases`, `.vimrc` | Shell and vim settings (`.bashrc_custom` adds `~/.bin` to `PATH`) |
 | `.bin/` | Small commands: `dphp` (any PHP version in Docker), `toggle-panel` (remove/restore the Plasma panel), `messenger` (messenger.com as an app window), and `wifi`, `volume`, `brightness`, `bluetooth-devices`, `phone`, `updates` (open KDE's tray widgets or Pamac as windows) |
-| `.config/rofi/` | The app launcher: `launcher` (script), `launcher.conf` (the list of entries), `menus/` (submenus), `icons/`, `config.rasi` (settings and keys), `zed-one-dark.rasi` (theme) |
+| `.config/rofi/` | The app launcher: `launcher` (script), `launcher.conf` (the list of entries), `menus/` (submenus), `icons/`, `config.rasi` (settings and keys), `graphite-dark.rasi` (theme) |
 | `.config/dunst/dunstrc` | Notifications (dunst), styled like the launcher |
 | `.config/waybar/` | A clock in the middle of the top edge (Waybar reduced to one clock; hover for a month calendar, click for Google Calendar) |
 | `.config/zed/settings.json`, `.config/zed/keymap.json` | Zed editor settings and custom shortcuts (Zed also edits `settings.json` itself when settings change in its UI) |
-| `.local/share/color-schemes/ZedOneDark.colors` | KDE color scheme made from Zed's "One Dark" theme |
-| `.config/ghostty/config` | Ghostty terminal: Windows-style copy and paste (copy on select, Ctrl+C copies a selection or interrupts, Ctrl+V pastes) and Zed One Dark colors |
+| `.local/share/color-schemes/GraphiteDark.colors` | KDE color scheme: Graphite Dark, the colors used across the desktop |
+| `.config/ghostty/config` | Ghostty terminal: Windows-style copy and paste (copy on select, Ctrl+C copies a selection or interrupts, Ctrl+V pastes) and Graphite Dark colors |
 | `.local/share/dbus-1/services/org.freedesktop.Notifications.service` | Makes D-Bus start dunst (not Plasma) for notifications |
 | `.local/share/applications/` | `launcher.desktop` and `clipboard-history.desktop` (shortcut entries), and the Messenger and Gmail app windows' entries |
 | `.local/share/icons/` | Messenger icon |
@@ -61,7 +61,7 @@ Check out the files into the home folder (above), then:
    - "Clipboard history" (`clipboard-history.desktop`): Meta+V.
 4. Look:
    ```
-   plasma-apply-colorscheme ZedOneDark
+   plasma-apply-colorscheme GraphiteDark
    plasma-apply-desktoptheme breath
    kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.color
    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.color --group General --key Color '40,44,51'

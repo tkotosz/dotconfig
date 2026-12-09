@@ -1,6 +1,6 @@
 # dunst: the notification server, used instead of Plasma's tray notifications.
 # Starts with the login session (systemctl --user status dunst). Styled like the rofi
-# launcher, which uses Zed's "One Dark" colors (see ~/.config/rofi/zed-one-dark.rasi).
+# launcher, which uses the Graphite Dark colors (see ~/.config/rofi/graphite-dark.rasi).
 # Reference: man 5 dunst. Apply changes with: dunstctl reload
 
 [global]
@@ -49,7 +49,7 @@
     mouse_middle_click = close_all
     mouse_right_click = close_current
 
-# Colors: background = elevated_surface, frame = border, text = text, from Zed One Dark.
+# Colors: background = elevated_surface, frame = border, text = text, from Graphite Dark.
 [urgency_low]
     background = "#2f343e"
     foreground = "#a9afbc"

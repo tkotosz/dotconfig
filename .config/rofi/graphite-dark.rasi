@@ -1,6 +1,6 @@
 /*
- * Rofi theme matching Zed's "One Dark" theme (its command palette look).
- * Colors are taken from Zed's assets/themes/one/one.json; the Zed key is noted on each.
+ * Rofi theme: Graphite Dark, the desktop's color theme.
+ * The palette key each color comes from is noted on it.
  */
 
 * {
@@ -12,7 +12,7 @@
     placeholder: #878a98; /* text.placeholder */
     accent:      #74ade8; /* text.accent */
 
-    /* Zed's UI font is IBM Plex Sans; Noto Sans is the fallback when it is not installed. */
+    /* The UI font is IBM Plex Sans; Noto Sans is the fallback when it is not installed. */
     font: "IBM Plex Sans, Noto Sans 12";
 
     background-color: transparent;
@@ -102,5 +102,5 @@ element-text {
     background-color: transparent;
     text-color:       inherit;
     font:             "IBM Plex Sans, Noto Sans 14";
-    highlight:        bold #74ade8; /* matched letters, like Zed's palette */
+    highlight:        bold #74ade8; /* matched letters, in the accent color */
 }

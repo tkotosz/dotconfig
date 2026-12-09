@@ -1,4 +1,4 @@
-# Ghostty terminal: Windows-style copy and paste, Zed One Dark colors.
+# Ghostty terminal: Windows-style copy and paste, Graphite Dark colors.
 # Reference: ghostty +show-config --default --docs. Reload: Ctrl+Shift+, (or restart).
 
 # --- Copy and paste ---
@@ -12,7 +12,7 @@ keybind = ctrl+v=paste_from_clipboard
 # No popup on every copy.
 app-notifications = no-clipboard-copy
 
-# --- Look: Zed One Dark (terminal colors from Zed's theme, as in Konsole) ---
+# --- Look: Graphite Dark (terminal colors, as in Konsole) ---
 background = #282c34
 foreground = #abb2bf
 selection-background = #47679e
@@ -38,7 +38,7 @@ palette = 15=#fafafa
 font-size = 11
 window-padding-x = 8
 window-padding-y = 6
-# KDE draws the title bar, like every other window (Zed One Dark colors).
+# KDE draws the title bar, like every other window (Graphite Dark colors).
 window-decoration = server
 gtk-titlebar = false
 

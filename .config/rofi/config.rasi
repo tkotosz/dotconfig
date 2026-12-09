@@ -19,4 +19,4 @@ configuration {
     kb-row-last:    "Control+End,Control+KP_End";
 }
 
-@theme "~/.config/rofi/zed-one-dark.rasi"
+@theme "~/.config/rofi/graphite-dark.rasi"
