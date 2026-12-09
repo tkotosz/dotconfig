@@ -7,7 +7,7 @@
     # --- Placement: bottom-right corner of the screen with the mouse ---
     follow = mouse
     origin = bottom-right
-    # 44px from the bottom clears the status bar of maximized windows like Zed (~28px).
+    # 44px from the bottom clears the status bar of maximized windows like VS Code (~28px).
     offset = (20, 44)
     width = (280, 420)
     height = (0, 240)

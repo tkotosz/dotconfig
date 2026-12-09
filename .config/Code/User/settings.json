@@ -1,0 +1,92 @@
+// VS Code: the Graphite themes (built from a palette file, ~/.local/share/graphite-vscode),
+// the Lilex code font, larger sizes, a quiet UI,
+// files on the left and Claude on the right.
+{
+  // Look
+  "workbench.colorTheme": "Graphite Dark",
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredDarkColorTheme": "Graphite Dark",
+  "workbench.preferredLightColorTheme": "Graphite Light",
+  "window.zoomLevel": 1, // the UI at about 16 px (VS Code's is 13 px; the editor sizes below are before zoom)
+  "editor.fontFamily": "'Lilex Nerd Font', 'IBM Plex Mono', monospace",
+  "editor.fontSize": 12.5, // 15 px after zoom
+  "editor.lineHeight": 1.6, // roomy lines
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'Lilex Nerd Font', monospace",
+  "terminal.integrated.fontSize": 12.5,
+  "editor.minimap.enabled": true, // minimap always
+  "editor.minimap.renderCharacters": false,
+  "editor.minimap.showSlider": "always",
+  "editor.renderLineHighlight": "line",
+  "editor.cursorBlinking": "smooth",
+  "editor.smoothScrolling": true,
+  "editor.scrollbar.verticalScrollbarSize": 10,
+  "editor.overviewRulerBorder": false,
+  "editor.hideCursorInOverviewRuler": true,
+  "editor.guides.indentation": true,
+  "editor.stickyScroll.enabled": false,
+  "editor.lightbulb.enabled": "off", // code actions with Alt+Enter
+  "breadcrumbs.enabled": true,
+  "workbench.activityBar.location": "top", // small icons over the side bar, no column of its own
+  "workbench.layoutControl.enabled": false,
+  "workbench.tree.indent": 14,
+  "workbench.tree.renderIndentGuides": "onHover",
+  "workbench.editor.tabActionLocation": "right",
+  "workbench.editor.showTabs": "multiple",
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.secondarySideBar.defaultVisibility": "visibleInWorkspace",
+  "window.titleBarStyle": "custom",
+  "window.commandCenter": true,
+  "window.menuBarVisibility": "compact",
+  "chat.disableAIFeatures": true, // Copilot and its chat off; Claude is the assistant here
+  "explorer.compactFolders": false,
+  "explorer.confirmDragAndDrop": false,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "telemetry.telemetryLevel": "off", // no metrics
+  "update.mode": "none", // updated by the package manager (visual-studio-code-bin)
+  "extensions.ignoreRecommendations": true,
+
+  // Claude: in the side bar on the right, starting in bypass permissions mode
+  "claudeCode.preferredLocation": "sidebar",
+  "claudeCode.initialPermissionMode": "bypassPermissions",
+  "claudeCode.allowDangerouslySkipPermissions": true,
+
+  // Format on save only where the JS projects format with Prettier; PHP and JSON left alone
+  "editor.formatOnSave": false,
+  "[javascript]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescript]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[vue]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[scss]": { "editor.formatOnSave": true, "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "prettier.requireConfig": false,
+  "eslint.rules.customizations": [{ "rule": "*", "severity": "warn" }], // warnings only, no fix on save
+
+  // PHP: Intelephense only (VS Code's built-in PHP suggestions off, as Intelephense asks)
+  "php.suggest.basic": false,
+  "php.validate.enable": false,
+  "intelephense.files.exclude": [
+    "**/.git/**",
+    "**/.svn/**",
+    "**/.hg/**",
+    "**/CVS/**",
+    "**/.DS_Store/**",
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**/{Tests,tests}/**",
+    "**/.history/**",
+    "**/vendor/**/vendor/**",
+    "**/build/**", // behat-magento2-extension keeps full Magento test installs here
+    "**/var/**",
+    "**/_build/**"
+  ],
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/var": true,
+    "**/_build": true
+  },
+  "claudeCode.newLook": true
+  // HTML: Live Preview (right-click an .html file: Show Preview, or open it in the browser)
+}

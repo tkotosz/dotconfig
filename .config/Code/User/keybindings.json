@@ -1,0 +1,5 @@
+// Alt+Enter for code actions; Ctrl+Shift+T in Claude starts a new session.
+[
+  { "key": "alt+enter", "command": "editor.action.quickFix", "when": "editorHasCodeActionsProvider && textInputFocus && !editorReadonly" },
+  { "key": "ctrl+shift+t", "command": "claude-vscode.newConversation", "when": "activeWebviewPanelId == 'claudeVSCodePanel' || claude-vscode.sideBarActive && !editorFocus" }
+]
