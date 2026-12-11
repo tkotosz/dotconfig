@@ -82,6 +82,10 @@ Check out the files into the home folder (above), then:
    Claude entry: if the profile is missing, `--profile Agent` creates an empty one without
    extensions or settings. The launcher's VS Code entry (`menus/repos`) opens one window per
    repository under `~/Sites/*-project/`, with the Default profile.
+   Settings for the Agent window only go in `~/Sites/.vscode/settings.json` (not in this repo):
+   `"intelephense.files.exclude": ["**"]` (no PHP indexing across all projects) and
+   `"workbench.secondarySideBar.defaultVisibility": "visibleInWorkspace"` (the Claude side bar,
+   which code windows keep hidden).
 
 ## Notes
 

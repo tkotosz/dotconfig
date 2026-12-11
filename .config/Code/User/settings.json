@@ -35,7 +35,7 @@
   "workbench.editor.showTabs": "multiple",
   "workbench.startupEditor": "none",
   "workbench.tips.enabled": false,
-  "workbench.secondarySideBar.defaultVisibility": "visibleInWorkspace",
+  "workbench.secondarySideBar.defaultVisibility": "hidden", // code windows: no Claude side bar (~/Sites/.vscode/settings.json shows it in the Agent window)
   "window.titleBarStyle": "custom",
   "window.commandCenter": true,
   "window.menuBarVisibility": "compact",
@@ -88,6 +88,7 @@
     "**/var": true,
     "**/_build": true
   },
-  "claudeCode.newLook": true
+  "claudeCode.newLook": true,
+  "security.promptForLocalFileProtocolHandling": false
   // HTML: Live Preview (right-click an .html file: Show Preview, or open it in the browser)
 }
