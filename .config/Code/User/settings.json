@@ -84,6 +84,20 @@
     "**/var/**",
     "**/_build/**"
   ],
+
+  // Behat: Gherkin highlighting + go to step definition (alexkrechik.cucumberautocomplete).
+  // Step files: features/bootstrap (Behat packages) and tests/**/*Context.php (Turnout apps).
+  "cucumberautocomplete.steps": ["features/bootstrap/**/*.php", "tests/**/*Context.php"],
+  // Behat placeholders (`:name`) match a "quoted", 'quoted' or single-word value.
+  // Quotes are written as \x22 and \x27: a literal quote would end the PHP string the rule runs on.
+  "cucumberautocomplete.customParameters": [
+    {
+      "parameter": ":[a-zA-Z_][a-zA-Z0-9_]*",
+      "value": "(?:\\x22[^\\x22]*\\x22|\\x27[^\\x27]*\\x27|[^\\s\\x22\\x27]+)",
+      "isRegex": true,
+      "flags": "g"
+    }
+  ],
   "search.exclude": {
     "**/node_modules": true,
     "**/var": true,
