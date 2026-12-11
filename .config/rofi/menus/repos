@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+#
+# Submenu for the launcher: lists every git repository in ~/Sites/<name>-project/
+# (each project's plans/ folder left out) and opens the picked one in VS Code, in its
+# own window. If that repository already has a window, VS Code brings it to the front.
+#
+# These code windows use the Default profile; the ~/Sites window (the "Claude" entry)
+# uses the Agent profile. One window per repository keeps "go to class" unambiguous.
+
+set -uo pipefail
+
+labels=() paths=()
+for git_dir in "$HOME"/Sites/*-project/*/.git; do # .git is a folder, or a file in a worktree
+    [[ -e "$git_dir" ]] || continue
+    repo_path=${git_dir%/.git}
+    repo=${repo_path##*/}
+    [[ "$repo" == plans ]] && continue
+    project_path=${repo_path%/*}
+    project=${project_path##*/}
+    labels+=("${project%-project} / $repo") paths+=("$repo_path")
+done
+
+if [[ ${#labels[@]} -eq 0 ]]; then
+    notify-send --app-name=Launcher --urgency=critical --icon=dialog-error "Launcher" "No repositories found in ~/Sites/*-project/."
+    exit 1
+fi
+
+# -format i makes rofi print the index of the picked row.
+index=$(
+    for i in "${!labels[@]}"; do
+        printf '%s\0icon\x1fvscode\n' "${labels[$i]}"
+    done | rofi -dmenu -i -no-custom -format i -p "" -show-icons \
+        -theme-str 'entry { placeholder: "Open repository in VS Code"; }'
+) || exit 0 # Esc or no match
+[[ -n "$index" ]] || exit 0
+
+code "${paths[$index]}"

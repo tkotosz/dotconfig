@@ -75,6 +75,13 @@ Check out the files into the home folder (above), then:
    `kwriteconfig6 --file kdeglobals --group General --key TerminalApplication ghostty`
    `kwriteconfig6 --file kdeglobals --group General --key TerminalService com.mitchellh.ghostty.desktop`
 5. Panel: `toggle-panel hide` removes the bottom panel; `toggle-panel show` brings it back.
+6. VS Code "Agent" profile, used by the launcher's Claude entry (`code ~/Sites --profile Agent`):
+   open `~/Sites` in VS Code, run Profiles: New Profile, name it `Agent`, set every row under
+   Contents to Default except Tasks (None; VS Code needs at least one row of its own), and
+   create it. It keeps only its own layout and is linked to `~/Sites`. Do this before using the
+   Claude entry: if the profile is missing, `--profile Agent` creates an empty one without
+   extensions or settings. The launcher's VS Code entry (`menus/repos`) opens one window per
+   repository under `~/Sites/*-project/`, with the Default profile.
 
 ## Notes
 
