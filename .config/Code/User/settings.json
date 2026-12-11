@@ -1,5 +1,5 @@
 // VS Code: the Graphite themes (built from a palette file, ~/.local/share/graphite-vscode),
-// the Lilex code font, larger sizes, a quiet UI,
+// the Fira Code font (ligatures on), larger sizes, a quiet UI,
 // files on the left and Claude on the right.
 {
   // Look
@@ -8,11 +8,12 @@
   "workbench.preferredDarkColorTheme": "Graphite Dark",
   "workbench.preferredLightColorTheme": "Graphite Light",
   "window.zoomLevel": 1, // the UI at about 16 px (VS Code's is 13 px; the editor sizes below are before zoom)
-  "editor.fontFamily": "'Lilex Nerd Font', 'IBM Plex Mono', monospace",
+  "editor.fontFamily": "'FiraCode Nerd Font', monospace",
   "editor.fontSize": 12.5, // 15 px after zoom
   "editor.lineHeight": 1.6, // roomy lines
   "editor.fontLigatures": true,
-  "terminal.integrated.fontFamily": "'Lilex Nerd Font', monospace",
+  "editor.bracketPairColorization.enabled": false, // brackets in the theme's colors, not VS Code's gold/pink/blue
+  "terminal.integrated.fontFamily": "'FiraCode Nerd Font', monospace",
   "terminal.integrated.fontSize": 12.5,
   "editor.minimap.enabled": true, // minimap always
   "editor.minimap.renderCharacters": false,
