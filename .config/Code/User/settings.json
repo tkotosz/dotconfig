@@ -66,24 +66,23 @@
   "prettier.requireConfig": false,
   "eslint.rules.customizations": [{ "rule": "*", "severity": "warn" }], // warnings only, no fix on save
 
-  // PHP: Intelephense only (VS Code's built-in PHP suggestions off, as Intelephense asks)
+  // PHP: Phpactor only (VS Code's built-in PHP suggestions and validation off, Phpactor covers them)
   "php.suggest.basic": false,
   "php.validate.enable": false,
-  "intelephense.files.exclude": [
-    "**/.git/**",
-    "**/.svn/**",
-    "**/.hg/**",
-    "**/CVS/**",
-    "**/.DS_Store/**",
-    "**/node_modules/**",
-    "**/bower_components/**",
-    "**/vendor/**/{Tests,tests}/**",
-    "**/.history/**",
-    "**/vendor/**/vendor/**",
-    "**/build/**", // behat-magento2-extension keeps full Magento test installs here
-    "**/var/**",
-    "**/_build/**"
-  ],
+  "phpactor.config": {
+    // Phpactor's default excludes, plus folders that hold no project code
+    "indexer.exclude_patterns": [
+      "/vendor/**/Tests/**/*",
+      "/vendor/**/tests/**/*",
+      "/vendor/composer/**/*",
+      "/vendor/rector/rector/stubs-rector",
+      "/vendor/**/vendor/**/*",
+      "/node_modules/**/*",
+      "/build/**/*", // behat-magento2-extension keeps full Magento test installs here
+      "/var/**/*",
+      "/_build/**/*"
+    ]
+  },
 
   // Behat: Gherkin highlighting + go to step definition (alexkrechik.cucumberautocomplete).
   // Step files: features/bootstrap (Behat packages) and tests/**/*Context.php (Turnout apps).
