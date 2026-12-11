@@ -44,7 +44,7 @@
   "explorer.confirmDragAndDrop": false,
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
-  "telemetry.telemetryLevel": "off", // no metrics
+  "telemetry.telemetryLevel": "all", // "all" is the only level at which the Claude extension leaves feature flags on (the advisor needs them)
   "update.mode": "none", // updated by the package manager (visual-studio-code-bin)
   "extensions.ignoreRecommendations": true,
 
@@ -90,7 +90,9 @@
   },
   "claudeCode.newLook": true,
   "security.promptForLocalFileProtocolHandling": false,
+  "claudeCode.hideOnboarding": true,
   "claudeCode.attachOpenFile": false,
-  "claudeCode.attachSelection": false
+  "claudeCode.attachSelection": false,
+  "redhat.telemetry.enabled": true
   // HTML: Live Preview (right-click an .html file: Show Preview, or open it in the browser)
 }
