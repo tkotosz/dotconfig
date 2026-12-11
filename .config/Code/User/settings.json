@@ -89,6 +89,8 @@
     "**/_build": true
   },
   "claudeCode.newLook": true,
-  "security.promptForLocalFileProtocolHandling": false
+  "security.promptForLocalFileProtocolHandling": false,
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.attachSelection": false
   // HTML: Live Preview (right-click an .html file: Show Preview, or open it in the browser)
 }
