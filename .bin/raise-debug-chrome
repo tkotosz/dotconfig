@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#
+# Brings the Chrome that has remote debugging on (the one listening on port 9222) to the
+# front, so its "allow remote debugging" prompt is seen. Chrome doesn't raise itself for the
+# prompt, and KWin's focus-stealing protection would stop it anyway.
+#
+#   raise-debug-chrome           raise it now
+#   raise-debug-chrome 3         wait 3 seconds first (run in the background before connecting)
+
+set -euo pipefail
+
+delay=${1:-0}
+port=9222
+script_name="raise-debug-chrome"
+
+sleep "$delay"
+
+pid=$(ss -ltnpH "sport = :$port" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
+if [[ -z "$pid" ]]; then
+    echo "No Chrome is listening on port $port: debug mode is off." >&2
+    exit 1
+fi
+
+script_file=$(mktemp --suffix=.js)
+trap 'rm -f "$script_file"' EXIT
+cat > "$script_file" <<EOF
+var windows = workspace.stackingOrder.filter(function (w) {
+    return w.pid === $pid && w.normalWindow;
+});
+if (windows.length > 0) {
+    workspace.activeWindow = windows[windows.length - 1]; // top of the stack
+}
+EOF
+
+# Run the KWin script once: load, run, unload.
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null 2>&1 || true
+script_id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$script_file" "$script_name")
+qdbus6 org.kde.KWin "/Scripting/Script$script_id" org.kde.kwin.Script.run > /dev/null
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript "$script_name" > /dev/null
